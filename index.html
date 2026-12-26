@@ -32,8 +32,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Public Sans",system-ui,-apple-system,sans-serif;line-height:1.62;
-  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 96px)}
+  font-family:"Public Sans",system-ui,-apple-system,sans-serif;line-height:1.62}
 h1,h2,h3{font-family:"Archivo","Public Sans",sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800}
 p{margin:0} a{color:inherit} img{max-width:100%;display:block}
 button,input,select,summary{font:inherit}
@@ -85,7 +84,7 @@ section{padding:clamp(56px,8vw,88px) 0;scroll-margin-top:84px}
 }
 @media(max-width:400px){.brand b{font-size:.98rem}.brand small{font-size:.56rem;letter-spacing:.13em}.brand .mark{width:36px;height:36px}}
 .hero{background:var(--teal-deep);color:#F2F5F1;padding:clamp(52px,7vw,84px) 0 0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,5vw,64px);align-items:center;padding-bottom:clamp(48px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,5vw,64px);align-items:start;padding-bottom:clamp(48px,6vw,72px)}
 .hero .eyebrow{color:var(--gold)}
 .hero h1{font-size:clamp(2.45rem,5.6vw,4.15rem);margin:18px 0 20px}
 .hero h1 .hl{color:var(--gold)}
@@ -97,6 +96,7 @@ section{padding:clamp(56px,8vw,88px) 0;scroll-margin-top:84px}
 .hero-micro svg{width:17px;height:17px;color:var(--gold);flex:none}
 .hero-note{margin-top:18px;font-size:.9rem;color:#A9BEB6;max-width:540px}
 .glance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:clamp(24px,3vw,34px)}
+@media(min-width:941px){.glance{margin-top:28px}}
 .glance h2{font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .glance dl{margin:0}
 .glance .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.13)}
@@ -122,7 +122,16 @@ section{padding:clamp(56px,8vw,88px) 0;scroll-margin-top:84px}
   .motto-cell:nth-child(odd){border-left:none;padding-left:0}
 }
 @media(max-width:560px){
-  .hero-ctas .btn{flex:1 1 100%}
+  /* Compact hero so its buttons finish above the raised floating
+     WhatsApp button's zone instead of underneath it. */
+  .hero{padding-top:34px}
+  .hero .eyebrow{font-size:.68rem;letter-spacing:.1em}
+  .hero h1{font-size:2.2rem;margin:14px 0 16px}
+  .hero .lead{font-size:1rem;line-height:1.55}
+  .hero-ctas{margin:24px 0 20px}
+  .hero-ctas .btn{flex:1 1 100%;padding-inline:16px;font-size:.95rem}
+  .hero-micro{gap:8px 18px;font-size:.9rem}
+  .hero-note{padding-right:82px}
   .motto-in{grid-template-columns:1fr}
   .motto-cell{border-left:none;padding:18px 0}
   .glance dd{font-size:1.12rem}
@@ -331,7 +340,8 @@ details .ans a{color:var(--teal);font-weight:800}
   .qr-row{flex-direction:column;align-items:flex-start}
   .contact-card .btn{width:100%}
 }
-footer{background:#06201F;color:#A9BEB6;padding:58px 0 42px}
+footer{background:#06201F;color:#A9BEB6;
+  padding:58px 0 calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 104px)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:38px}
 footer h3{color:#F2F5F1;font-size:1.2rem;margin-bottom:14px}
 footer a{color:#E2EAE5;text-decoration:none;font-weight:600;display:inline-block;padding:6px 0}
@@ -345,17 +355,25 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:40px;padding-top:24px;display:grid;gap:10px;font-size:.9rem}
 .foot-bottom .row{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
 @media(max-width:820px){.foot-grid{grid-template-columns:1fr;gap:30px}}
-.wa-float{position:fixed;right:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;
-  background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;
-  padding:14px 22px;box-shadow:0 16px 38px rgba(7,48,46,.38);min-height:56px;
-  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
-  transition:background .15s ease}
+/* Raised well clear of the bottom-right "Powered by Netlify" badge zone
+   (badge pill + its corner offset), on desktop and mobile alike. */
+.wa-float{position:fixed;right:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;
+  background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:.96rem;
+  border-radius:999px;padding:12px 19px;box-shadow:0 16px 38px rgba(7,48,46,.38);min-height:52px;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 86px);
+  transition:background .15s ease,opacity .2s ease,transform .2s ease,visibility .2s ease}
 .wa-float:hover{background:var(--wa-dark)}
-.wa-float svg{width:26px;height:26px;flex:none}
-@media(max-width:560px){
-  .wa-float{right:16px;width:58px;height:58px;padding:0;justify-content:center;border-radius:50%}
+.wa-float svg{width:24px;height:24px;flex:none}
+/* Faded out by script whenever it would overlap a hero button, a form
+   field or a footer link, so it never covers anything tappable. */
+.wa-float.wa-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
+@media(max-width:720px){
+  .wa-float{right:16px;width:56px;height:56px;min-height:56px;padding:0;justify-content:center;
+    border-radius:50%;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 90px)}
   .wa-float span{display:none}
 }
+@media(max-width:380px){.wa-float{right:14px}}
 </style>
 </head>
 <body>
@@ -1029,6 +1047,44 @@ form.addEventListener("submit", function(e){
     "Please share the enrollment terms, cohort schedule and orientation access. Thank you.";
   window.open(waLink(msg), "_blank", "noopener");
 });
+
+/* Floating WhatsApp button: fade it out whenever its raised position would
+   overlap a hero button, an application form field/button, or a footer link.
+   It reappears once the overlap clears (with a little hysteresis so it
+   does not flicker at the boundary). */
+var waFloat = document.getElementById("waFloat");
+var waProtected = document.querySelectorAll(
+  ".btn, button, summary, input, select, main a, footer a, .glance, .form-card, .contact-card, footer");
+var waTicking = false;
+function waCheckOverlap(){
+  waTicking = false;
+  if(document.activeElement === waFloat) return;
+  var r = waFloat.getBoundingClientRect();
+  var margin = waFloat.classList.contains("wa-hidden") ? 26 : 10;
+  var blocked = false;
+  for(var i = 0; i < waProtected.length; i++){
+    var p = waProtected[i].getBoundingClientRect();
+    if(p.width === 0 || p.height === 0) continue;
+    if(r.left - margin < p.right && r.right + margin > p.left &&
+       r.top - margin < p.bottom && r.bottom + margin > p.top){
+      blocked = true;
+      break;
+    }
+  }
+  waFloat.classList.toggle("wa-hidden", blocked);
+}
+function waQueueCheck(){
+  if(!waTicking){
+    waTicking = true;
+    window.requestAnimationFrame(waCheckOverlap);
+  }
+}
+window.addEventListener("scroll", waQueueCheck, {passive:true});
+window.addEventListener("resize", waQueueCheck);
+window.addEventListener("orientationchange", waQueueCheck);
+window.addEventListener("load", waQueueCheck);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(waQueueCheck);
+waCheckOverlap();
 
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
