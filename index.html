@@ -32,7 +32,9 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.62;
-  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px)}
+  /* 64px button offset (Netlify badge clearance) + 56px button + 20px gap,
+     so footer and form content can always scroll fully clear of both. */
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 140px)}
 h1,h2,h3,.display{font-family:"Bricolage Grotesque","Manrope",sans-serif;line-height:1.06;letter-spacing:-.015em;margin:0;font-weight:800}
 p{margin:0} a{color:inherit} img{max-width:100%;display:block}
 button,input,select,summary{min-height:44px;font:inherit}
@@ -777,8 +779,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .foot-bottom{border-top:1px solid rgba(243,236,221,.16);margin-top:40px;padding-top:24px;display:grid;gap:10px;font-size:.9rem}
 .foot-bottom .row{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
 @media(max-width:820px){.foot-grid{grid-template-columns:1fr}}
+/* Bottom offset clears the "Powered by Netlify" badge pinned to the
+   bottom-right corner on the live Netlify deploy, so the button text
+   stays fully visible and tappable on desktop and mobile. */
 .wa-float{position:fixed;right:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 21px;box-shadow:0 16px 38px rgba(8,48,47,.4);min-height:56px;
-  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);transition:transform .15s ease,background .15s ease}
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 64px);transition:transform .15s ease,background .15s ease}
 .wa-float:hover{background:var(--wa-dark);transform:translateY(-2px)}
 .wa-float svg{width:26px;height:26px;flex:none}
 @media(max-width:520px){.wa-float{padding:14px 18px}.wa-float span{font-size:.94rem}}
